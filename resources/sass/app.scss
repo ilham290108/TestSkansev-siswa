@@ -1,0 +1,153 @@
+@import 'bootstrap/scss/bootstrap';
+
+.submenu-item {
+    height: 75px;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #000;
+    transition: all 0.3s ease;
+    position: relative;
+    border: 1px solid #ddd;
+    background-color: #fff;
+}
+
+.submenu-item:hover {
+    background-color: #50BA59;
+    color: #fff;
+}
+
+.submenu-item:hover i {
+    color: #fff;
+}
+
+.submenu-item:hover::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 10px;
+    background-color: #006923;
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+
+/* Aktif (halaman sedang dibuka) */
+.submenu-item.active {
+    background-color: #50BA59;
+    color: #fff;
+}
+
+.submenu-item.active i {
+    color: #fff;
+}
+
+.submenu-item.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 10px;
+    background-color: #006923;
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+
+/* ===== Transitions ===== */
+.transition-all {
+    transition: all 0.3s ease;
+}
+
+/* ===== COLLAPSE SIDEBAR ===== */
+.sidebar-collapsed {
+    width: 80px !important;
+    transition: all 0.3s ease;
+}
+
+/* Sembunyikan teks & title saat collapse */
+.sidebar-collapsed #sidebar-title,
+.sidebar-collapsed .submenu-item span {
+    display: none;
+}
+
+.sidebar-collapsed .submenu-item {
+    justify-content: center;
+    padding: 0 !important;
+}
+
+.sidebar-collapsed .submenu-item i {
+    margin: 0;
+}
+
+/* Tombol collapse berputar */
+.sidebar-collapsed #collapse-btn {
+    transform: rotate(180deg);
+    transition: transform 0.3s ease;
+}
+
+#main-content,
+#main-footer {
+    transition: all 0.3s ease;
+}
+
+/* Jika halaman punya sidebar */
+#main-content.with-sidebar,
+#main-footer.with-sidebar {
+    margin-left: 250px;
+}
+
+/* Jika sidebar collapse */
+.sidebar-collapsed + #main-content.with-sidebar,
+.sidebar-collapsed + #main-footer.with-sidebar {
+    margin-left: 80px !important;
+}
+
+/* Jika halaman tanpa sidebar */
+#main-content.no-sidebar,
+#main-footer.no-sidebar {
+    margin-left: 0 !important;
+}
+
+
+
+
+
+.tab-container {
+    position: relative;
+    display: flex;
+    gap: 10px;
+}
+
+.tab-btn {
+    width: 150px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: black;
+    background: transparent;
+    font-weight: 600;
+    text-decoration: none;
+    position: relative;
+    z-index: 2;
+    cursor: pointer;
+}
+
+.tab-highlight {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 150px;
+    height: 40px;
+    background: white;
+    border: 2px solid #50BA59;
+    border-radius: 8px;
+ transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 1;
+}
+
+
+
+
